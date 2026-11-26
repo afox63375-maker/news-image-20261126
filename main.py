@@ -17,8 +17,8 @@ Rendering pieces, all written for this entry:
   * a hand-rolled PNG writer (zlib + struct + binascii), so two runs
     produce byte-identical output.
 
-The program writes entry.png next to itself and also into the
-directory named by MAKEFUN_OUTPUT_DIR (default /output).
+The program writes entry.png only into the directory named by
+MAKEFUN_OUTPUT_DIR (default /output); it never writes beside itself.
 """
 
 import binascii
@@ -1029,11 +1029,6 @@ def main():
         print("main.py: entry.png is %d bytes, over the 1 MiB limit"
               % len(blob), file=sys.stderr)
         return 1
-
-    here = os.path.dirname(os.path.abspath(__file__))
-    local = os.path.join(here, "entry.png")
-    with open(local, "wb") as handle:
-        handle.write(blob)
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     try:
